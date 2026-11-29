@@ -4,7 +4,7 @@
 // Incrementing CACHE_VERSION will kick off the install event and force
 // previously cached resources to be updated from the network.
 /** @type {string} */
-const CACHE_VERSION = '1795869113|4631161';
+const CACHE_VERSION = '1795973184|5988582';
 /** @type {string} */
 const CACHE_PREFIX = 'TinturboTest-sw-cache-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
@@ -189,6 +189,7 @@ self.addEventListener('notificationclick', function (event) {
 	event.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (windows) {
 		for (const client of windows) {
 			if (client.url.startsWith(self.registration.scope) && 'focus' in client) {
+				client.postMessage({ tinturboScreen: screen });
 				return client.focus();
 			}
 		}
